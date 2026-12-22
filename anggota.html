@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Data Anggota - PerpusDigital</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f1f4f8;display:flex}
+.sidebar{width:220px;min-height:100vh;background:#0f2a44;color:#fff;padding:20px 0;position:fixed;left:0;top:0;bottom:0}
+.sidebar .brand{padding:0 20px 20px;font-weight:800;font-size:18px}.sidebar .brand small{display:block;font-weight:400;font-size:11px;color:#aab8c9}
+.sidebar a{display:block;color:#dbe6f2;text-decoration:none;padding:12px 20px;font-size:14px}
+.sidebar a.active,.sidebar a:hover{background:#1e4a73;color:#fff}
+.sidebar .bottom{position:absolute;bottom:20px;left:20px;font-size:12px;color:#aab8c9;line-height:20px}
+.main{margin-left:220px;padding:20px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:center}.top h2{font-size:20px}.top small{color:#888}
+.badge{background:#eef2ff;padding:6px 12px;border-radius:20px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.card{background:#fff;padding:16px;border-radius:12px}.card b{font-size:24px;display:block;margin:6px 0 2px}.card span{font-size:12px;color:#888}.card small{font-size:11px;color:#aaa}
+.box{background:#fff;padding:18px;border-radius:12px;margin-top:16px}
+.box-head{display:flex;justify-content:space-between;align-items:center}
+.btn{background:#0f2a44;color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer}
+input{width:100%;padding:11px;border:1px solid #e5e7eb;border-radius:8px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{padding:11px;text-align:left;border-bottom:1px solid #eee}th{background:#f8fafc}
+.ok{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}.bad{background:#fee2e2;color:#991b1b;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+</style></head>
+<body>
+<div class="sidebar"><div class="brand">📚 PerpusDigital<small>Sistem Informasi Perpustakaan</small></div>
+<a href="dashboard.html">Dashboard</a><a href="buku.html">Data Buku</a><a href="anggota.html" class="active">Data Anggota</a><a href="peminjaman.html">Peminjaman</a><a href="pengembalian.html">Pengembalian</a><a href="laporan.html">Laporan</a>
+<div class="bottom">Petugas Perpustakaan<br><a href="dashboard.html" style="color:#fff;text-decoration:none">Kembali ke Dashboard</a></div></div>
+<div class="main">
+<div class="top"><div><h2>Data Anggota</h2><small>Kelola informasi anggota perpustakaan</small></div><span class="badge">👤 Petugas</span></div>
+<div class="cards">
+<div class="card"><span>Total Anggota</span><b id="total">320</b><small>Anggota terdaftar</small></div>
+<div class="card"><span>Anggota Aktif</span><b id="aktif">300</b><small>Status keanggotaan aktif</small></div>
+<div class="card"><span>Anggota Nonaktif</span><b id="nonaktif">20</b><small>Belum perlu diperbarui</small></div>
+</div>
+<div class="box"><div class="box-head"><div><b>Daftar Anggota</b><br><small>Informasi identitas dan status anggota</small></div><button class="btn" onclick="tambah()">+ Tambah Anggota</button></div>
+<input id="cari" placeholder="Cari nama, nomor anggota, atau email..." onkeyup="filter()">
+<table id="tabel"><tr><th>No.</th><th>Nomor Anggota</th><th>Nama Anggota</th><th>Email</th><th>No. HP</th><th>Status</th></tr>
+<tr><td>1</td><td>AG001</td><td>Andi Saputra</td><td>andi@example.com</td><td>081234567801</td><td><span class="ok">Aktif</span></td></tr>
+<tr><td>2</td><td>AG002</td><td>Siti Rahma</td><td>siti@example.com</td><td>081234567802</td><td><span class="ok">Aktif</span></td></tr>
+<tr><td>3</td><td>AG003</td><td>Budi Santoso</td><td>budi@example.com</td><td>081234567803</td><td><span class="bad">Nonaktif</span></td></tr></table>
+</div></div>
+<script>
+function filter(){let f=document.getElementById('cari').value.toLowerCase();document.querySelectorAll('#tabel tr').forEach((r,i)=>{if(i==0)return;r.style.display=r.textContent.toLowerCase().includes(f)?'':'none';});}
+function tambah(){let n=prompt('Nama Anggota:');if(!n)return;let t=document.getElementById('tabel');let kode='AG00'+t.rows.length;let r=t.insertRow(-1);r.innerHTML=`<td>${t.rows.length-1}</td><td>${kode}</td><td>${n}</td><td>-</td><td>-</td><td><span class="ok">Aktif</span></td>`;let a=JSON.parse(localStorage.getItem('anggotaBaru')||'[]');a.push(kode+' - '+n);localStorage.setItem('anggotaBaru',JSON.stringify(a))}
+function hitung(){let t=document.getElementById('tabel');total.textContent=t.rows.length-1;aktif.textContent=t.querySelectorAll('.ok').length;nonaktif.textContent=t.querySelectorAll('.bad').length}hitung();new MutationObserver(hitung).observe(tabel,{childList:true,subtree:true}); 
+JSON.parse(localStorage.getItem('anggotaBaru')||'[]').forEach(x=>{let p=x.split(' - ');let t=document.getElementById('tabel');let r=t.insertRow(-1);r.innerHTML=`<td>${t.rows.length-1}</td><td>${p[0]}</td><td>${p[1]}</td><td>-</td><td>-</td><td><span class="ok">Aktif</span></td>`})
+tabel.onclick=e=>{if(e.target.tagName=='SPAN'){let a=e.target.textContent=='Aktif';e.target.textContent=a?'Nonaktif':'Aktif';e.target.className=a?'bad':'ok';hitung()}};
+let s=JSON.parse(localStorage.getItem('statusAnggota')||'{}');document.querySelectorAll('#tabel tr').forEach(r=>{let e=r.querySelector('span');if(e&&s[r.cells[1].textContent]){e.textContent=s[r.cells[1].textContent];e.className=e.textContent=='Aktif'?'ok':'bad'}});hitung();tabel.addEventListener('click',()=>{document.querySelectorAll('#tabel tr').forEach(r=>{let e=r.querySelector('span');if(e)s[r.cells[1].textContent]=e.textContent});localStorage.setItem('statusAnggota',JSON.stringify(s))});
+</script>
+
+</body></html>

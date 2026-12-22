@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpustakaan Online - Login</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f3f0ff;display:flex;justify-content:center;padding:20px}
+  .card{background:white;width:100%;max-width:420px;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:20px}
+  .logo{text-align:center;margin-bottom:20px}
+  .logo h2{color:#4c2a9e;font-size:22px;margin-top:8px}
+  .logo p{color:#888;font-size:13px;margin-top:4px}
+  .tabs{display:flex;gap:8px;margin-bottom:20px}
+  .tabs button{flex:1;padding:10px;border:1px solid #ddd;background:white;border-radius:8px;cursor:pointer;font-weight:bold}
+  .tabs button.active{background:#4c2a9e;color:white;border-color:#4c2a9e}
+  label{font-size:13px;font-weight:bold;display:block;margin:14px 0 6px}
+  input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;outline:none}
+  input:focus{border-color:#4c2a9e}
+  .input-wrap{position:relative}
+  .lihat{position:absolute;right:12px;top:12px;font-size:12px;color:#4c2a9e;cursor:pointer}
+  .lupa{text-align:right;font-size:12px;color:#4c2a9e;margin-top:8px;cursor:pointer}
+  .btn{width:100%;background:#4c2a9e;color:white;border:none;padding:13px;border-radius:8px;font-weight:bold;margin-top:16px;cursor:pointer}
+  .footer{text-align:center;font-size:11px;color:#aaa;margin-top:16px}
+  .alert{background:#ffe4e4;color:#c00;padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px;display:none}
+  .sukses{background:#d4edda;color:#155724;padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px;display:none}
+  .hide{display:none}
+  small{color:#888;font-size:11px}
+</style>
+</head>
+<body>
+<div style="width:100%;max-width:420px">
+
+<!-- ====== KARTU 1: MASUK ====== -->
+<div class="card" id="cardMasuk">
+  <div class="logo">
+    <div style="font-size:32px">📚</div>
+    <h2>Perpustakaan Online</h2>
+    <p>Silakan masuk atau buat akun untuk melanjutkan</p>
+  </div>
+
+  <div class="tabs">
+    <button class="active" id="tabMasuk" onclick="showMasuk()">Masuk</button>
+    <button id="tabDaftar" onclick="showDaftar()">Pengguna Baru</button>
+  </div>
+  <div class="tabs">
+    <button type="button" onclick="emailMasuk.value='bobybob9636@gmail.com';userMasuk.value='zulfa';passMasuk.value='123456'">Masuk sebagai siswa</button>
+    <button type="button" onclick="emailMasuk.value='zulfaindriyani88@gmail.com';userMasuk.value='petugas';passMasuk.value='petugas123'">Masuk sebagai petugas</button>
+  </div>
+
+  <div class="alert" id="pesanError"></div>
+  <div class="sukses" id="pesanSukses"></div>
+
+  <form onsubmit="prosesMasuk(event)">
+    <label>Email</label>
+    <input type="email" id="emailMasuk" placeholder="Masukkan email kamu" required>
+
+    <label>Username</label>
+    <input type="text" id="userMasuk" placeholder="Masukkan username" required>
+
+    <label>Password</label>
+    <div class="input-wrap">
+      <input type="password" id="passMasuk" placeholder="Masukkan password" required>
+      <span class="lihat" onclick="lihatPass('passMasuk')">Lihat</span>
+    </div>
+
+    <div class="lupa" onclick="showLupa()">Lupa Password?</div>
+    <button class="btn" type="submit">Masuk ke Perpustakaan</button>
+  </form>
+  <div class="footer">© 2026 Sistem Informasi Perpustakaan</div>
+</div>
+
+<!-- ====== KARTU 2: DAFTAR ====== -->
+<div class="card hide" id="cardDaftar">
+  <div class="logo">
+    <div style="font-size:32px">📚</div>
+    <h2>Perpustakaan Online</h2>
+    <p>Silakan masuk atau buat akun untuk melanjutkan</p>
+  </div>
+
+  <div class="tabs">
+    <button onclick="showMasuk()">Masuk</button>
+    <button class="active">Pengguna Baru</button>
+  </div>
+
+  <div class="sukses" id="pesanDaftar"></div>
+
+  <form onsubmit="prosesDaftar(event)">
+    <label>Nama Lengkap</label>
+    <input type="text" id="namaDaftar" placeholder="Masukkan nama lengkap" required>
+
+    <label>Email</label>
+    <input type="email" id="emailDaftar" placeholder="Masukkan email aktif, cth: nama@gmail.com" required>
+
+    <label>Nomor Telepon</label>
+    <input type="text" id="telpDaftar" placeholder="Masukkan nomor telepon" required>
+
+    <label>Username</label>
+    <input type="text" id="userDaftar" placeholder="Buat username" required>
+
+    <label>Password (Wajib 6 Digit Angka)</label>
+    <div class="input-wrap">
+      <input type="password" id="passDaftar" placeholder="Masukkan 6 digit angka" pattern="[0-9]{6}" maxlength="6" required>
+      <span class="lihat" onclick="lihatPass('passDaftar')">Lihat</span>
+    </div>
+    <small>Password harus tepat 6 angka.</small>
+
+    <label>Konfirmasi Password</label>
+    <input type="password" id="passDaftar2" placeholder="Ulangi password" required>
+
+    <button class="btn" type="submit">Daftar Akun Baru</button>
+  </form>
+  <div class="footer">© 2026 Sistem Informasi Perpustakaan</div>
+</div>
+
+<!-- ====== KARTU 3: LUPA PASSWORD + OTP EMAIL ====== -->
+<div class="card hide" id="cardLupa">
+  <div class="logo"><h2>Lupa Password?</h2><p>Kode OTP akan dikirim ke email kamu</p></div>
+  <div class="sukses" id="pesanOtp"></div>
+  <form onsubmit="kirimOtp(event)">
+    <label>Email Terdaftar</label>
+    <input type="email" id="emailLupa" placeholder="Masukkan email yang didaftarkan" required>
+    <button class="btn" type="submit">Kirim OTP ke Email</button>
+  </form>
+  <form onsubmit="verifikasiOtp(event)" style="margin-top:16px">
+    <label>Kode OTP (6 Angka dari Email)</label>
+    <input type="text" id="kodeOtp" placeholder="Masukkan OTP" maxlength="6" required>
+    <button class="btn" type="submit" style="background:#28a745">Verifikasi OTP</button>
+  </form>
+  <p style="text-align:center;margin-top:12px;font-size:13px;color:#4c2a9e;cursor:pointer" onclick="showMasuk()">Kembali ke Login</p>
+</div>
+
+</div>
+
+<script>
+function showMasuk(){
+  document.getElementById('cardMasuk').classList.remove('hide');
+  document.getElementById('cardDaftar').classList.add('hide');
+  document.getElementById('cardLupa').classList.add('hide');
+}
+function showDaftar(){
+  document.getElementById('cardMasuk').classList.add('hide');
+  document.getElementById('cardDaftar').classList.remove('hide');
+  document.getElementById('cardLupa').classList.add('hide');
+}
+function showLupa(){
+  document.getElementById('cardMasuk').classList.add('hide');
+  document.getElementById('cardDaftar').classList.add('hide');
+  document.getElementById('cardLupa').classList.remove('hide');
+}
+function lihatPass(id){
+  let x=document.getElementById(id);
+  x.type = x.type==='password' ? 'text' : 'password';
+}
+function prosesDaftar(e){
+  e.preventDefault();
+  let p1 = document.getElementById('passDaftar').value;
+  let p2 = document.getElementById('passDaftar2').value;
+  if(p1 !== p2){ alert('Password tidak sama!'); return; }
+  localStorage.setItem('user_'+document.getElementById('userDaftar').value, JSON.stringify({
+    nama: document.getElementById('namaDaftar').value,
+    email: document.getElementById('emailDaftar').value,
+    pass: p1
+  }));
+  let pesan = document.getElementById('pesanDaftar');
+  pesan.style.display='block';
+  pesan.innerText='Akun berhasil dibuat! Silakan masuk.';
+  setTimeout(showMasuk, 1200);
+}
+function prosesMasuk(e){
+  e.preventDefault();
+  let user = document.getElementById('userMasuk').value;
+  let pass=document.getElementById('passMasuk').value;
+  if(user==='petugas'&&pass==='petugas123'){localStorage.setItem('loginUser',user);localStorage.setItem('role','petugas');window.location.href='dashboard.html';return;}
+  let data = localStorage.getItem('user_'+user);
+  let err = document.getElementById('pesanError');
+  if(!data){ err.style.display='block'; err.innerText='Akun tidak ditemukan. Silakan daftar dulu.'; return; }
+  let u = JSON.parse(data);
+  if(u.pass !== document.getElementById('passMasuk').value){ err.style.display='block'; err.innerText='Password salah!'; return; }
+  localStorage.setItem('loginUser', user);
+  localStorage.setItem('role','siswa');
+  window.location.href='dashboard.html';
+}
+let otpBenar = '';
+
+async function kirimOtp(e){
+  e.preventDefault();
+  let email = document.getElementById('emailLupa').value;
+  let pesan = document.getElementById('pesanOtp');
+  otpBenar = Math.floor(100000 + Math.random() * 900000).toString();
+  pesan.style.display = 'block';
+  pesan.innerText = 'Mengirim OTP...';
+
+  let res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      service_id: 'service_kaqggot',
+      template_id: 'template_m78pfrl',
+      user_id: 'nVS0yTXxlHi4p-Kly',
+      template_params: {
+        email: email,
+        to_email: email,
+        passcode: otpBenar,
+        time: new Date(Date.now() + 5*60000).toLocaleTimeString('id-ID')
+      }
+    })
+  });
+
+  pesan.innerText = res.ok ? 'OTP berhasil dikirim ke ' + email : 'Gagal kirim OTP, coba lagi.';
+}
+
+function verifikasiOtp(e){
+  e.preventDefault();
+  if(document.getElementById('kodeOtp').value === otpBenar && otpBenar !== ''){
+    let email = document.getElementById('emailLupa').value;
+let ketemu = false;
+for (let i = 0; i < localStorage.length; i++) {
+  let k = localStorage.key(i);
+  if (k && k.startsWith('user_')) {
+    let akun = JSON.parse(localStorage.getItem(k));
+    if (akun.email === email) {
+      let baru = prompt('OTP benar! Buat password baru:');
+      if (baru) {
+        akun.pass = baru;
+        localStorage.setItem(k, JSON.stringify(akun));
+        alert('Password berhasil diganti. Silakan masuk.');
+        showMasuk();
+      }
+      ketemu = true;
+      break;
+    }
+  }
+}
+if (!ketemu) {
+  alert('Akun dengan email ini belum terdaftar. Silakan daftar dulu.');
+}
+  } else { alert('OTP salah!'); }
+}
+</script>
+</body>
+</html>

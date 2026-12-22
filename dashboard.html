@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - PerpusDigital</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f1f4f8;display:flex}
+.sidebar{width:220px;min-height:100vh;background:#0f2a44;color:#fff;padding:20px 0;position:fixed;left:0;top:0;bottom:0}
+.sidebar .brand{padding:0 20px 20px;font-weight:800;font-size:18px}
+.sidebar .brand small{display:block;font-weight:400;font-size:11px;color:#aab8c9}
+.sidebar a{display:block;color:#dbe6f2;text-decoration:none;padding:12px 20px;font-size:14px}
+.sidebar a.active,.sidebar a:hover{background:#1e4a73;color:#fff}
+.sidebar .bottom{position:absolute;bottom:20px;left:20px;font-size:12px;color:#aab8c9;line-height:20px}
+.main{margin-left:220px;padding:20px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h2{font-size:20px}.top small{color:#888}
+.badge{background:#eef2ff;padding:6px 12px;border-radius:20px;font-size:12px}
+.welcome{background:#0f2a44;color:#fff;padding:20px;border-radius:12px;margin:16px 0}
+.welcome p{font-size:13px;margin-top:6px;color:#dbe6f2}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card span{font-size:12px;color:#888}.card b{font-size:24px;display:block;margin:6px 0 2px}.card small{font-size:11px;color:#aaa}
+.box{background:#fff;padding:18px;border-radius:12px;margin-top:16px}
+.box-head{display:flex;justify-content:space-between;align-items:center}
+.btn{background:#0f2a44;color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #eee}th{background:#f8fafc}
+.st{background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="brand">📚 PerpusDigital<small>Sistem Informasi Perpustakaan</small></div>
+<a href="dashboard.html" class="active">Dashboard</a>
+<a href="buku.html">Data Buku</a>
+<a href="anggota.html">Data Anggota</a>
+<a href="peminjaman.html">Peminjaman</a>
+<a href="pengembalian.html">Pengembalian</a>
+<a href="laporan.html">Laporan</a>
+<div class="bottom"><span onclick="alert('Senin-Selasa: Budi\nRabu-Kamis: Ulfa\nJumat-Sabtu: Sisi')" style="cursor:pointer">Petugas Perpustakaan</span><br><a href="login.html" style="color:#fff;padding:0">Keluar</a></div>
+</div>
+<div class="main">
+<span class="badge" onclick="var j=document.getElementById('jadwalPetugas');j.style.display=j.style.display=='block'?'none':'block'" style="cursor:pointer;position:relative">👤 Petugas<span id="jadwalPetugas" style="display:none;position:absolute;right:0;top:35px;background:white;color:black;padding:10px;border-radius:8px;box-shadow:0 2px 8px #999;width:180px;z-index:99">Senin-Selasa: Budi<br>Rabu-Kamis: Ulfa<br>Jumat-Sabtu: Sisi</span></span>
+<div class="welcome"><h3>Selamat Datang!</h3><p>Kelola buku, anggota, dan transaksi perpustakaan dengan lebih mudah.</p></div>
+<div class="cards">
+<div class="card"><span>Total Buku</span><b>1.250</b><small>Eksemplar tercatat</small></div>
+<div class="card"><span>Anggota Aktif</span><b>320</b><small>Anggota terdaftar</small></div>
+<div class="card"><span>Sedang Dipinjam</span><b>45</b><small>Transaksi aktif</small></div>
+<div class="card"><span>Terlambat</span><b>3</b><small>Perlu diperiksa</small></div>
+</div>
+<div class="box">
+<div class="box-head"><div><b>Transaksi Terbaru</b><br><small>Ringkasan peminjaman dan pengembalian buku</small></div><button class="btn" onclick="location.reload()">Perbarui Tampilan</button></div>
+<table><tr><th>No.</th><th>Anggota</th><th>Judul Buku</th><th>Tanggal Pinjam</th><th>Jatuh Tempo</th><th>Status</th></tr>
+<tr><td>1</td><td>Anggota 001</td><td>Pemrograman Web</td><td>15/10/2026</td><td>22/10/2026</td><td><span class="st">Dipinjam</span></td></tr></table>
+</div>
+</div>
+</body>
+<script>
+if(localStorage.getItem('role')==='siswa'){
+document.querySelectorAll('a').forEach(function(a){
+var t=a.textContent;
+if(t.includes('Anggota')||t.includes('Peminjaman')||t.includes('Pengembalian')||t.includes('Laporan')){a.style.display='none';}
+});
+}
+let bk=JSON.parse(localStorage.getItem('buku')||'[]'),ag=JSON.parse(localStorage.getItem('anggotaBaru')||'[]'),pj=JSON.parse(localStorage.getItem('pinjam')||'[]'),k=document.querySelectorAll('.card b'),hr=new Date().toISOString().slice(0,10);
+k[0].textContent=3+bk.length;k[1].textContent=2+ag.length;k[2].textContent=pj.filter(x=>(x[5]||'Dipinjam')=='Dipinjam').length;k[3].textContent=pj.filter(x=>x[4]<hr&&(x[5]||'Dipinjam')!='Dikembalikan').length;
+let st=JSON.parse(localStorage.getItem('statusAnggota')||'{}');k[1].textContent=3+ag.length-Object.values(st).filter(x=>x=='Nonaktif').length;
+let tb=document.querySelector('table');while(tb.rows.length>1)tb.deleteRow(1);pj.slice(-5).reverse().forEach((x,i)=>{let s=x[5]||'Dipinjam';if(x[4]<hr&&s!='Dikembalikan')s='Terlambat';let r=tb.insertRow(-1);r.innerHTML=`<td>${i+1}</td><td>${x[0]}</td><td>${x[1].split(' (')[0]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${s}</td>`;});
+</script>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Pengembalian - PerpusDigital</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f1f4f8;display:flex}
+.sidebar{width:220px;min-height:100vh;background:#0f2a44;color:#fff;padding:20px 0;position:fixed;left:0;top:0;bottom:0}
+.sidebar .brand{padding:0 20px 20px;font-weight:800;font-size:18px}.sidebar .brand small{display:block;font-weight:400;font-size:11px;color:#aab8c9}
+.sidebar a{display:block;color:#dbe6f2;text-decoration:none;padding:12px 20px;font-size:14px}
+.sidebar a.active,.sidebar a:hover{background:#1e4a73;color:#fff}
+.sidebar .bottom{position:absolute;bottom:20px;left:20px;font-size:12px;color:#aab8c9;line-height:20px}
+.main{margin-left:220px;padding:20px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:center}.top h2{font-size:20px}.top small{color:#888}
+.badge{background:#eef2ff;padding:6px 12px;border-radius:20px;font-size:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.card{background:#fff;padding:16px;border-radius:12px}.card b{font-size:24px;display:block;margin:6px 0 2px}.card span{font-size:12px;color:#888}.card small{font-size:11px;color:#aaa}
+.box{background:#fff;padding:18px;border-radius:12px;margin-top:16px}
+input{width:100%;padding:11px;border:1px solid #e5e7eb;border-radius:8px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{padding:11px;text-align:left;border-bottom:1px solid #eee}th{background:#f8fafc}
+.st{background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}.ok{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.btn{background:#0f2a44;color:#fff;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px}
+.note{font-size:12px;color:#888;margin-top:12px}
+</style></head>
+<body>
+<div class="sidebar"><div class="brand">📚 PerpusDigital<small>Sistem Informasi Perpustakaan</small></div>
+<a href="dashboard.html">Dashboard</a><a href="buku.html">Data Buku</a><a href="anggota.html">Data Anggota</a><a href="peminjaman.html">Peminjaman</a><a href="pengembalian.html" class="active">Pengembalian</a><a href="laporan.html">Laporan</a>
+<div class="bottom">Petugas Perpustakaan<br><a href="dashboard.html" style="color:#fff;text-decoration:none">Kembali ke Dashboard</a></div></div>
+<div class="main">
+<div class="top"><div><h2>Pengembalian Buku</h2><small>Catat pengembalian buku dan periksa keterlambatan</small></div><span class="badge">👤 Petugas</span></div>
+<div class="cards">
+<div class="card"><span>Belum Dikembalikan</span><b id="belum">0</b><small>Transaksi aktif (data contoh)</small></div>
+<div class="card"><span>Dikembalikan</span><b id="sudah">0</b><small>Diproses pada halaman ini</small></div>
+</div>
+<div class="box"><b>Daftar Transaksi Peminjaman</b><br><small>Pilih transaksi untuk memproses pengembalian buku.</small>
+<input id="cari" placeholder="Cari nama anggota atau judul buku..." onkeyup="filter()">
+<table id="tabel"><tr><th>No.</th><th>Anggota</th><th>Judul Buku</th><th>Jumlah</th><th>Tanggal Pinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th></tr>
+<p class="note">Pengembalian berhasil diproses pada tampilan ini.</p>
+</div></div>
+<script>
+function filter(){let f=document.getElementById('cari').value.toLowerCase();document.querySelectorAll('#tabel tr').forEach((r,i)=>{if(i==0)return;r.style.display=r.textContent.toLowerCase().includes(f)?'':'none';});}
+function kembali(btn){
+let row=btn.closest('tr');let st=row.querySelector('span');
+if(st.textContent==='Dikembalikan'){alert('Sudah dikembalikan!');return;}
+st.textContent='Dikembalikan';st.className='ok';btn.textContent='Selesai';
+document.getElementById('belum').textContent=parseInt(document.getElementById('belum').textContent)-1;
+document.getElementById('sudah').textContent=parseInt(document.getElementById('sudah').textContent)+1;
+let i=row.rowIndex-1,p=JSON.parse(localStorage.getItem('pinjam')||'[]');if(p[i]){p[i][5]='Dikembalikan';localStorage.setItem('pinjam',JSON.stringify(p))}
+alert('Pengembalian berhasil diproses!');
+}
+JSON.parse(localStorage.getItem('pinjam')||'[]').forEach((x,i)=>{let s=x[5]||'Dipinjam';document.getElementById(s=='Dipinjam'?'belum':'sudah').textContent++;let t=document.getElementById('tabel'),r=t.insertRow(-1);r.innerHTML='<td>'+(i+1)+'</td><td>'+x[0]+'</td><td>'+x[1].split(' (')[0]+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td><td>'+x[4]+'</td><td><span class="'+(s=='Dikembalikan'?'ok':'')+'">'+s+'</span></td><td><button class="btn" onclick="kembali(this)">'+(s=='Dikembalikan'?'Selesai':'Kembalikan')+'</button></td>';});
+</script>
+</body></html>

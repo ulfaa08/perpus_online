@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Peminjaman - PerpusDigital</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f1f4f8;display:flex}
+.sidebar{width:220px;min-height:100vh;background:#0f2a44;color:#fff;padding:20px 0;position:fixed;left:0;top:0;bottom:0}
+.sidebar .brand{padding:0 20px 20px;font-weight:800;font-size:18px}.sidebar .brand small{display:block;font-weight:400;font-size:11px;color:#aab8c9}
+.sidebar a{display:block;color:#dbe6f2;text-decoration:none;padding:12px 20px;font-size:14px}
+.sidebar a.active,.sidebar a:hover{background:#1e4a73;color:#fff}
+.sidebar .bottom{position:absolute;bottom:20px;left:20px;font-size:12px;color:#aab8c9;line-height:20px}
+.main{margin-left:220px;padding:20px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:center}.top h2{font-size:20px}.top small{color:#888}
+.badge{background:#eef2ff;padding:6px 12px;border-radius:20px;font-size:12px}
+.box{background:#fff;padding:18px;border-radius:12px;margin-top:16px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+input,select{width:100%;padding:11px;border:1px solid #e5e7eb;border-radius:8px;outline:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{background:#0f2a44;color:#fff;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;margin-top:14px}.btn2{background:#e5e7eb;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{padding:11px;text-align:left;border-bottom:1px solid #eee}th{background:#f8fafc}
+.st{background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+</style></head>
+<body>
+<div class="sidebar"><div class="brand">📚 PerpusDigital<small>Sistem Informasi Perpustakaan</small></div>
+<a href="dashboard.html">Dashboard</a><a href="buku.html">Data Buku</a><a href="anggota.html">Data Anggota</a><a href="peminjaman.html" class="active">Peminjaman</a><a href="pengembalian.html">Pengembalian</a><a href="laporan.html">Laporan</a>
+<div class="bottom">Petugas Perpustakaan<br><a href="dashboard.html" style="color:#fff;text-decoration:none">Kembali ke Dashboard</a></div></div>
+<div class="main">
+<div class="top"><div><h2>Peminjaman Buku</h2><small>Catat transaksi peminjaman buku anggota</small></div><span class="badge">👤 Petugas</span></div>
+<div class="box"><b>Formulir Peminjaman</b><br><small>Lengkapi informasi anggota, buku, dan tanggal pinjam.</small>
+<div class="grid">
+<div><label>Anggota</label><select id="a"><option>-- Pilih Anggota --</option><option>AG001 - Andi Saputra</option><option>AG002 - Siti Rahma</option><option>AG003 - Budi Santoso (Nonaktif)</option></select></div>
+<div><label>Judul Buku</label><select id="b"><option>-- Pilih Buku --</option><option>Pemrograman Web (8 tersedia)</option><option>Basis Data (5 tersedia)</option><option>Algoritma dan Pemrograman (3 tersedia)</option></select></div>
+<div><label>Jumlah Eksemplar</label><input type="number" value="1"></div>
+<div><label>Tanggal Pinjam</label><input type="date" value="2026-10-17"></div>
+<div><label>Tanggal Jatuh Tempo</label><input type="date" value="2026-10-24"></div>
+</div>
+<button class="btn" onclick="simpan()">Simpan Peminjaman</button> <button class="btn2" onclick="resetForm()">Reset Formulir</button>
+</div>
+<div class="box"><b>Daftar Peminjaman</b><br><small>Transaksi yang ditambahkan selama halaman ini dibuka.</small>
+<table id="tabel"><tr><th>No.</th><th>Anggota</th><th>Judul Buku</th><th>Jumlah</th><th>Tanggal Pinjam</th><th>Jatuh Tempo</th><th>Status</th></tr>
+</table></div></div>
+<script>
+    JSON.parse(localStorage.getItem('buku')||'[]').forEach(x=>{let o=document.createElement('option');o.text=x[0]+' (1 tersedia)';document.getElementById('b').add(o);});
+function simpan(){
+let a=document.getElementById('a').value,b=document.getElementById('b').value;
+if(a.includes('Pilih')||b.includes('Pilih')){alert('Pilih Anggota dan Buku dulu!');return;}
+if(a.includes('Nonaktif')){alert('Anggota Nonaktif tidak bisa meminjam! Ini validasi sesuai skripsi.');return;}
+let t=document.getElementById('tabel');let r=t.insertRow(-1);
+let c=document.querySelector('input[type=number]').value;let x=document.querySelectorAll('input[type=date]');let d=x[0].value,e=x[1].value;
+r.innerHTML=`<td>${t.rows.length-1}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${d}</td><td>${e}</td><td><span class="st">Dipinjam</span></td>`;
+let p=JSON.parse(localStorage.getItem('pinjam')||'[]');p.push([a,b,c,d,e]);localStorage.setItem('pinjam',JSON.stringify(p));
+alert('Peminjaman berhasil disimpan!');
+}
+function resetForm(){document.getElementById('a').selectedIndex=0;document.getElementById('b').selectedIndex=0;document.querySelector('input[type=number]').value=1;let t=document.querySelectorAll('input[type=date]');t[0].value='2026-10-17';t[1].value='2026-10-24'}
+JSON.parse(localStorage.getItem('anggotaBaru')||'[]').forEach(x=>document.getElementById('a').add(new Option(x,x)))
+JSON.parse(localStorage.getItem('pinjam')||'[]').forEach(x=>{let t=document.getElementById('tabel'),r=t.insertRow(-1);r.innerHTML='<td>'+(t.rows.length-1)+'</td><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td><td>'+x[4]+'</td><td><span class="st">'+(x[5]||'Dipinjam')+'</span></td>';});
+</script>
+</body></html>
